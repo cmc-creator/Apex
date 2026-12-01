@@ -40,6 +40,29 @@ export function getDaysUntilDue(dueDate: string): number {
   return Math.ceil((due.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
 }
 
+export function getDarkStatusColor(status: string): string {
+  const colors: Record<string, string> = {
+    lead: 'bg-sky-400/10 text-sky-300',
+    proposal: 'bg-amber-400/10 text-amber-300',
+    negotiating: 'bg-orange-400/10 text-orange-300',
+    won: 'bg-emerald-400/10 text-emerald-300',
+    lost: 'bg-rose-400/10 text-rose-300',
+    active: 'bg-emerald-400/10 text-emerald-300',
+    completed: 'bg-white/[.08] text-[#a79f8f]',
+    on_hold: 'bg-amber-400/10 text-amber-300',
+    draft: 'bg-white/[.08] text-[#a79f8f]',
+    sent: 'bg-sky-400/10 text-sky-300',
+    viewed: 'bg-[#c6a15b]/[0.13] text-[#f0d492]',
+    paid: 'bg-emerald-400/10 text-emerald-300',
+    overdue: 'bg-rose-400/10 text-rose-300',
+    signed: 'bg-emerald-400/10 text-emerald-300',
+    todo: 'bg-white/[.08] text-[#a79f8f]',
+    in_progress: 'bg-sky-400/10 text-sky-300',
+    done: 'bg-emerald-400/10 text-emerald-300',
+  };
+  return colors[status] || 'bg-white/[.08] text-[#a79f8f]';
+}
+
 export function getStatusColor(status: string): string {
   const colors: Record<string, string> = {
     lead: 'bg-blue-100 text-blue-800',

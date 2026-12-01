@@ -1,6 +1,6 @@
 'use client';
 import { Task, TaskStatus } from '@/lib/types';
-import { getStatusColor, formatDate } from '@/lib/utils';
+import { getDarkStatusColor, formatDate } from '@/lib/utils';
 import { Check, Clock, Circle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -28,34 +28,34 @@ export default function TaskList({ tasks, onStatusChange }: TaskListProps) {
         const Icon = statusIcons[task.status];
         return (
           <div key={task.id} className={cn(
-            'flex items-start gap-3 p-3 rounded-lg border transition-colors',
-            task.status === 'done' ? 'bg-gray-50 border-gray-100' : 'bg-white border-gray-200'
+            'flex items-start gap-3 rounded-lg border border-white/[.08] p-3 transition-colors',
+            task.status === 'done' ? 'bg-white/[.04]' : 'bg-white/[.02]'
           )}>
             <button
               onClick={() => onStatusChange?.(task.id, nextStatus[task.status])}
               className={cn(
-                'mt-0.5 shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors',
-                task.status === 'done' ? 'bg-green-500 border-green-500 text-white' :
-                task.status === 'in_progress' ? 'border-blue-500 text-blue-500' :
-                'border-gray-300 text-gray-300'
+                'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+                task.status === 'done' ? 'border-emerald-400 bg-emerald-400 text-[#0b0b0c]' :
+                task.status === 'in_progress' ? 'border-sky-400 text-sky-400' :
+                'border-white/25 text-white/25'
               )}
             >
-              <Icon className="w-3 h-3" />
+              <Icon className="h-3 w-3" />
             </button>
-            <div className="flex-1 min-w-0">
-              <p className={cn('text-sm font-medium', task.status === 'done' && 'line-through text-gray-400')}>
+            <div className="min-w-0 flex-1">
+              <p className={cn('text-sm font-medium text-[#f4efe6]', task.status === 'done' && 'text-[#8a8375] line-through')}>
                 {task.title}
               </p>
               {task.description && (
-                <p className="text-xs text-gray-500 mt-0.5">{task.description}</p>
+                <p className="mt-0.5 text-xs text-[#a79f8f]">{task.description}</p>
               )}
-              <div className="flex items-center gap-3 mt-1.5">
-                <span className={cn('text-xs px-1.5 py-0.5 rounded-full font-medium', getStatusColor(task.status))}>
+              <div className="mt-1.5 flex items-center gap-3">
+                <span className={cn('rounded-full px-1.5 py-0.5 text-xs font-medium', getDarkStatusColor(task.status))}>
                   {task.status.replace('_', ' ')}
                 </span>
-                <span className="text-xs text-gray-400">{formatDate(task.dueDate)}</span>
+                <span className="text-xs text-[#8a8375]">{task.dueDate ? formatDate(task.dueDate) : ''}</span>
                 {task.timeLogged > 0 && (
-                  <span className="text-xs text-gray-400">{task.timeLogged}h logged</span>
+                  <span className="text-xs text-[#8a8375]">{task.timeLogged}h logged</span>
                 )}
               </div>
             </div>
@@ -63,7 +63,7 @@ export default function TaskList({ tasks, onStatusChange }: TaskListProps) {
         );
       })}
       {tasks.length === 0 && (
-        <p className="text-sm text-gray-500 text-center py-8">No tasks yet</p>
+        <p className="py-8 text-center text-sm text-[#8a8375]">No tasks yet</p>
       )}
     </div>
   );

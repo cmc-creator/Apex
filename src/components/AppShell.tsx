@@ -56,7 +56,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
         <Sidebar open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-        <div className="flex min-h-screen flex-1 flex-col pt-14 md:ml-72 md:pt-0">
+        <div className="flex min-h-screen min-w-0 flex-1 flex-col pt-14 md:ml-72 md:pt-0">
           {children}
         </div>
       </div>

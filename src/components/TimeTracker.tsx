@@ -39,23 +39,23 @@ export default function TimeTracker({ projectName, onSave }: TimeTrackerProps) {
   };
 
   return (
-    <Card className="bg-indigo-50 border-indigo-200">
+    <Card className="border-[#c6a15b]/25 bg-[#121214] shadow-none">
       <CardContent className="p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-indigo-600" />
+            <Clock className="h-4 w-4 text-[#c6a15b]" />
             <div>
-              <p className="text-xs text-indigo-600 font-medium">Time Tracker</p>
-              <p className="text-xs text-indigo-500">{projectName}</p>
+              <p className="text-xs font-medium text-[#c6a15b]">Time Tracker</p>
+              <p className="text-xs text-[#a79f8f]">{projectName}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-2xl font-mono font-bold text-indigo-900">{formatTime(seconds)}</span>
-            <Button size="icon" variant="ghost" className="w-8 h-8" onClick={() => setIsRunning(!isRunning)}>
-              {isRunning ? <Pause className="w-4 h-4 text-indigo-600" /> : <Play className="w-4 h-4 text-indigo-600" />}
+            <span className="font-mono text-2xl font-bold text-[#f4efe6]">{formatTime(seconds)}</span>
+            <Button size="icon" variant="ghost" className="h-8 w-8 text-[#e3c888] hover:bg-white/[.06] hover:text-[#f0d492]" onClick={() => setIsRunning(!isRunning)}>
+              {isRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </Button>
-            <Button size="icon" variant="ghost" className="w-8 h-8" onClick={handleStop} disabled={seconds === 0}>
-              <Square className="w-4 h-4 text-indigo-600" />
+            <Button size="icon" variant="ghost" className="h-8 w-8 text-[#e3c888] hover:bg-white/[.06] hover:text-[#f0d492]" onClick={handleStop} disabled={seconds === 0}>
+              <Square className="h-4 w-4" />
             </Button>
           </div>
         </div>
