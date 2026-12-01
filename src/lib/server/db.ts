@@ -12,4 +12,14 @@ CREATE INDEX IF NOT EXISTS nyx_invoices_workspace_idx ON nyx_invoices(workspace_
 let ready: Promise<void> | undefined;
 type Db = { query: (query: string, params?: unknown[]) => Promise<Record<string, unknown>[]> };
 export function sql(): Db { const url = process.env.DATABASE_URL; if (!url) throw new Error('NyxApex database is not configured.'); return neon(url) as unknown as Db; }
-export async function ensureSchema(): Promise<void> { if (!ready) ready = Promise.all(schema.split(';').map((statement) => statement.trim()).filter(Boolean).map((statement) => sql().query(statement))).then(() => undefined); return ready; }
+export async function ensureSchema(): Promise<void> {
+  if (!ready) {
+    ready = (async () => {
+      for (const statement of schema.split(';').map((part) => part.trim()).filter(Boolean)) {
+        await sql().query(statement);
+      }
+    })();
+    ready.catch(() => { ready = undefined; });
+  }
+  return ready;
+}
