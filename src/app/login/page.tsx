@@ -34,7 +34,7 @@ export default function LoginPage() {
         <p className="mt-2 text-[10px] font-bold uppercase tracking-[.3em] text-[#c6a15b]">Client operating system</p>
         <div className="mx-auto mt-6 h-px w-16 bg-[#c6a15b]/50" />
       </div>
-      <p className="mt-8 font-serif text-[1.7rem] leading-snug text-[#f4efe6]">{mode === 'sign-up' ? 'Create your client operating system.' : 'Welcome back.'}</p>
+      <p className="mt-8 font-serif text-[1.7rem] leading-snug text-[#f4efe6]">{mode === 'sign-up' ? 'Create your client operating\u00A0system.' : 'Welcome back.'}</p>
       <p className="mt-2 text-sm leading-6 text-[#a79f8f]">{mode === 'sign-up' ? 'Your workspace starts private and ready for real client relationships.' : 'Sign in to continue to your private workspace.'}</p>
       <form className="mt-8 grid gap-5" onSubmit={submit}>
         {mode === 'sign-up' && <>
